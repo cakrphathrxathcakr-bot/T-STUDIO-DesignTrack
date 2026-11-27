@@ -6,7 +6,7 @@
 
 const CONFIG = {
   SHEET_ID: '', // ใส่ Spreadsheet ID หรือเว้นว่างให้สร้างใหม่
-  ADMIN_PASSWORD: 'tae-admin-2026', // เปลี่ยนรหัสผ่านตรงนี้
+  ADMIN_PASSWORD: '009098', // เปลี่ยนรหัสผ่านตรงนี้
   SHEETS: ['Clients', 'Projects', 'Feedback', 'Files']
 };
 

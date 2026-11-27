@@ -1,1 +1,1102 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TÆ STUDIO — Design Track</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#f5f5f7;
+  --white:#fff;
+  --dark:#19191d;
+  --muted:#85858f;
+  --line:#e8e8ec;
+  --purple:#7866e9;
+  --purple-light:#efedff;
+  --green:#2ea97c;
+  --orange:#ed9d52;
+  --red:#e56e72;
+  --radius:18px;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Manrope,"Noto Sans Thai",sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+
+button,input,textarea,select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+  border:0;
+}
+
+.app {
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:245px;
+  background:#fff;
+  border-right:1px solid var(--line);
+  padding:28px 20px;
+  position:fixed;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  z-index:5;
+}
+
+.brand {
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-1px;
+  padding:0 12px;
+}
+
+.brand small {
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:3px;
+  margin-top:5px;
+}
+
+.nav-label {
+  font-size:10px;
+  color:#aaa;
+  letter-spacing:2px;
+  padding:30px 12px 10px;
+}
+
+.nav button {
+  width:100%;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:13px 12px;
+  margin:3px 0;
+  color:#777;
+  background:transparent;
+  border-radius:12px;
+  text-align:left;
+  font-size:13px;
+}
+
+.nav button.active {
+  background:var(--purple-light);
+  color:var(--purple);
+  font-weight:700;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  border-top:1px solid var(--line);
+  padding-top:20px;
+}
+
+.profile {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px;
+}
+
+.avatar {
+  width:36px;
+  height:36px;
+  border-radius:12px;
+  background:var(--purple-light);
+  color:var(--purple);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+}
+
+.profile small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.main {
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:38px 45px;
+}
+
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:32px;
+}
+
+.eyebrow {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:30px;
+  letter-spacing:-1px;
+  margin:8px 0 0;
+}
+
+.btn {
+  background:var(--dark);
+  color:white;
+  padding:12px 18px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.btn.purple {
+  background:var(--purple);
+}
+
+.btn.light {
+  background:#f0eff4;
+  color:var(--dark);
+}
+
+.btn.small {
+  padding:8px 12px;
+  font-size:11px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.stat {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+}
+
+.stat .label {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.stat .number {
+  font-size:30px;
+  font-weight:800;
+  margin-top:15px;
+}
+
+.stat .sub {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.section {
+  margin-top:30px;
+}
+
+.section-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.section-head h2 {
+  font-size:16px;
+  margin:0;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+}
+
+.projects {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+
+.project-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+  transition:.2s;
+}
+
+.project-card:hover {
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px #00000006;
+}
+
+.project-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.project-title {
+  font-size:16px;
+  font-weight:700;
+}
+
+.project-client {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+.badge {
+  border-radius:30px;
+  padding:7px 10px;
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.brief {background:#f1f1f2;color:#777}
+.design {background:#eeebff;color:#7866e9}
+.review {background:#fff1db;color:#c78229}
+.revision {background:#ffe8e9;color:#d66b72}
+.approved {background:#e3f7ee;color:#29956d}
+.completed {background:#e4f3ed;color:#29956d}
+
+.progress {
+  height:5px;
+  background:#f0f0f2;
+  border-radius:5px;
+  overflow:hidden;
+  margin:20px 0 8px;
+}
+
+.progress > div {
+  height:100%;
+  background:var(--purple);
+  border-radius:5px;
+}
+
+.progress-info {
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.project-meta {
+  display:flex;
+  gap:18px;
+  margin-top:20px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.table {
+  width:100%;
+  border-collapse:collapse;
+}
+
+.table th {
+  text-align:left;
+  font-size:10px;
+  color:#999;
+  letter-spacing:1px;
+  font-weight:600;
+  padding:12px;
+  border-bottom:1px solid var(--line);
+}
+
+.table td {
+  padding:14px 12px;
+  border-bottom:1px solid #f1f1f3;
+  font-size:12px;
+}
+
+.empty {
+  text-align:center;
+  padding:55px 20px;
+  color:var(--muted);
+}
+
+.modal-bg {
+  position:fixed;
+  inset:0;
+  background:#0006;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:20;
+  padding:15px;
+}
+
+.modal {
+  width:100%;
+  max-width:550px;
+  max-height:90vh;
+  overflow:auto;
+  background:white;
+  border-radius:22px;
+  padding:28px;
+}
+
+.modal h2 {
+  margin:0 0 22px;
+}
+
+.form-group {
+  margin-bottom:15px;
+}
+
+.form-group label {
+  display:block;
+  font-size:12px;
+  margin-bottom:7px;
+  color:#777;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  outline:none;
+  background:#fff;
+}
+
+.form-group textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color:var(--purple);
+}
+
+.modal-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:20px;
+}
+
+.page {display:none}
+.page.active {display:block}
+
+.login-screen {
+  position:fixed;
+  inset:0;
+  display:grid;
+  place-items:center;
+  background:#f5f5f7;
+  z-index:50;
+}
+
+.login-card {
+  width:min(420px,90vw);
+  background:white;
+  padding:35px;
+  border-radius:24px;
+  border:1px solid var(--line);
+}
+
+.login-card h1 {
+  font-size:28px;
+  margin-bottom:5px;
+}
+
+.login-card p {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:25px;
+}
+
+.mobile-menu {display:none}
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  padding:14px 20px;
+  background:#222;
+  color:white;
+  border-radius:12px;
+  font-size:12px;
+  z-index:100;
+  display:none;
+}
+
+.detail-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:20px;
+}
+
+.feedback-item {
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.feedback-item small {
+  color:var(--muted);
+}
+
+@media(max-width:1100px) {
+  .grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:800px) {
+  .sidebar {
+    width:70px;
+    padding:20px 10px;
+  }
+
+  .brand {
+    font-size:15px;
+    text-align:center;
+    padding:0;
+  }
+
+  .brand small {display:none}
+  .nav-label {display:none}
+
+  .nav button {
+    justify-content:center;
+    font-size:0;
+    padding:14px 5px;
+  }
+
+  .nav button span {font-size:18px}
+  .profile {justify-content:center}
+  .profile-info {display:none}
+  .main {
+    margin-left:70px;
+    width:calc(100% - 70px);
+    padding:25px 18px;
+  }
+
+  h1 {font-size:24px}
+  .projects {grid-template-columns:1fr}
+  .detail-grid {grid-template-columns:1fr}
+}
+
+@media(max-width:500px) {
+  .grid {grid-template-columns:1fr 1fr;gap:10px}
+  .stat {padding:15px}
+  .stat .number {font-size:24px}
+  .topbar {align-items:flex-start}
+  .topbar .btn {font-size:11px;padding:10px}
+  .main {padding:20px 12px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="brand">TÆ STUDIO<small>DESIGN TRACK</small></div>
+    <h1 style="margin-top:30px">Welcome back.</h1>
+    <p>Creative project management portal.</p>
+
+    <div class="form-group">
+      <label>เข้าสู่ระบบในฐานะ</label>
+      <select id="loginType">
+        <option value="admin">Studio Admin</option>
+        <option value="client">Client</option>
+      </select>
+    </div>
+
+    <div class="form-group" id="passwordGroup">
+      <label>Admin password</label>
+      <input id="loginPassword" type="password">
+    </div>
+
+    <div class="form-group" id="emailGroup" style="display:none">
+      <label>Email</label>
+      <input id="loginEmail" type="email" placeholder="client@email.com">
+    </div>
+
+    <button class="btn purple" style="width:100%" onclick="login()">เข้าสู่ระบบ</button>
+    <div id="loginError" style="color:#e66;font-size:12px;margin-top:12px"></div>
+  </div>
+</div>
+
+<div class="app" id="app" style="display:none">
+
+<aside class="sidebar">
+  <div class="brand">TÆ STUDIO<small>DESIGN TRACK</small></div>
+
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" onclick="showPage('dashboard',this)">
+      <span>⌂</span> Dashboard
+    </button>
+    <button onclick="showPage('projects',this)">
+      <span>▣</span> Projects
+    </button>
+    <button id="clientNav" onclick="showPage('clients',this)">
+      <span>♙</span> Clients
+    </button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="profile">
+      <div class="avatar">T</div>
+      <div class="profile-info">
+        <b id="userName">Studio</b>
+        <small id="userRole">Administrator</small>
+      </div>
+    </div>
+    <button class="btn light small" style="width:100%;margin-top:10px" onclick="logout()">ออกจากระบบ</button>
+  </div>
+</aside>
+
+<main class="main">
+
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">TÆ STUDIO / WORKSPACE</div>
+      <h1 id="pageTitle">Dashboard</h1>
+    </div>
+    <button class="btn purple" id="newProjectBtn" onclick="openProjectModal()">+ New Project</button>
+  </div>
+
+  <section id="dashboard" class="page active">
+    <div class="grid">
+      <div class="stat">
+        <div class="label">All Projects</div>
+        <div class="number" id="statTotal">0</div>
+        <div class="sub">Projects in workspace</div>
+      </div>
+      <div class="stat">
+        <div class="label">In Progress</div>
+        <div class="number" id="statActive">0</div>
+        <div class="sub">Currently designing</div>
+      </div>
+      <div class="stat">
+        <div class="label">Awaiting Review</div>
+        <div class="number" id="statReview">0</div>
+        <div class="sub">Waiting for feedback</div>
+      </div>
+      <div class="stat">
+        <div class="label">Completed</div>
+        <div class="number" id="statComplete">0</div>
+        <div class="sub">Delivered projects</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>Recent Projects</h2>
+        <button class="btn light small" onclick="showPage('projects')">View all →</button>
+      </div>
+      <div id="recentProjects" class="projects"></div>
+    </div>
+  </section>
+
+  <section id="projects" class="page">
+    <div class="section-head">
+      <h2>Project Overview</h2>
+      <input id="projectSearch" placeholder="ค้นหาโปรเจกต์..." oninput="renderProjects()" style="padding:10px;border:1px solid var(--line);border-radius:10px">
+    </div>
+    <div id="allProjects" class="projects"></div>
+  </section>
+
+  <section id="clients" class="page">
+    <div class="section-head">
+      <h2>Clients</h2>
+      <button class="btn purple" onclick="openClientModal()">+ Add Client</button>
+    </div>
+    <div class="card">
+      <table class="table">
+        <thead>
+          <tr><th>CLIENT</th><th>EMAIL</th><th>PROJECTS</th><th></th></tr>
+        </thead>
+        <tbody id="clientTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="projectDetail" class="page">
+    <button class="btn light small" onclick="showPage('projects')">← Back</button>
+    <div id="detailContent" style="margin-top:20px"></div>
+  </section>
+
+</main>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_URL = 'ใส่_URL_GOOGLE_APPS_SCRIPT_ที่นี่';
+
+let DB = {clients:[],projects:[],feedback:[],files:[]};
+let currentUser = null;
+let currentRole = '';
+let currentProject = null;
+
+const STATUS = {
+  brief:'รับบรีฟ',
+  design:'กำลังออกแบบ',
+  review:'ส่งตรวจ',
+  revision:'กำลังแก้ไข',
+  approved:'อนุมัติ',
+  completed:'ส่งมอบ'
+};
+
+async function api(action,data={}) {
+  const res = await fetch(API_URL,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action,...data})
+  });
+  return res.json();
+}
+
+async function loadDB() {
+  const r = await api('init');
+  if(r.success) DB=r;
+  renderAll();
+}
+
+function loginTypeChanged() {
+  const t=document.getElementById('loginType').value;
+  document.getElementById('passwordGroup').style.display=t==='admin'?'block':'none';
+  document.getElementById('emailGroup').style.display=t==='client'?'block':'none';
+}
+
+document.getElementById('loginType').onchange=loginTypeChanged;
+
+async function login() {
+  const type=document.getElementById('loginType').value;
+  const error=document.getElementById('loginError');
+
+  error.textContent='';
+
+  if(type==='admin') {
+    const r=await api('adminLogin',{
+      password:document.getElementById('loginPassword').value
+    });
+
+    if(!r.success) {
+      error.textContent='รหัสผ่านไม่ถูกต้อง';
+      return;
+    }
+
+    currentRole='admin';
+    currentUser={name:'Studio Admin'};
+  } else {
+    const r=await api('clientLogin',{
+      email:document.getElementById('loginEmail').value
+    });
+
+    if(!r.success) {
+      error.textContent='ไม่พบลูกค้าด้วย Email นี้';
+      return;
+    }
+
+    currentRole='client';
+    currentUser=r.client;
+  }
+
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('app').style.display='flex';
+
+  document.getElementById('userName').textContent=currentUser.name;
+  document.getElementById('userRole').textContent=
+    currentRole==='admin'?'Administrator':'Client';
+
+  document.getElementById('clientNav').style.display=
+    currentRole==='admin'?'flex':'none';
+
+  document.getElementById('newProjectBtn').style.display=
+    currentRole==='admin'?'block':'none';
+
+  await loadDB();
+
+  if(currentRole==='client') {
+    showPage('projects');
+  }
+}
+
+function logout() {
+  currentUser=null;
+  currentRole='';
+  document.getElementById('app').style.display='none';
+  document.getElementById('loginScreen').style.display='grid';
+}
+
+function showPage(id,btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+
+  const titles={
+    dashboard:'Dashboard',
+    projects:'Projects',
+    clients:'Clients',
+    projectDetail:'Project Detail'
+  };
+
+  document.getElementById('pageTitle').textContent=titles[id]||id;
+}
+
+function visibleProjects() {
+  if(currentRole==='client') {
+    return DB.projects.filter(p=>p.clientId===currentUser.id);
+  }
+  return DB.projects;
+}
+
+function renderAll() {
+  renderDashboard();
+  renderProjects();
+  renderClients();
+}
+
+function renderDashboard() {
+  const p=visibleProjects();
+
+  document.getElementById('statTotal').textContent=p.length;
+  document.getElementById('statActive').textContent=
+    p.filter(x=>['design','revision'].includes(x.status)).length;
+  document.getElementById('statReview').textContent=
+    p.filter(x=>x.status==='review').length;
+  document.getElementById('statComplete').textContent=
+    p.filter(x=>x.status==='completed').length;
+
+  document.getElementById('recentProjects').innerHTML=
+    p.slice(0,4).map(projectCard).join('')||
+    empty('ยังไม่มีโปรเจกต์');
+}
+
+function projectCard(p) {
+  return `
+  <div class="project-card" onclick="openProject('${p.id}')">
+    <div class="project-top">
+      <div>
+        <div class="project-title">${esc(p.title)}</div>
+        <div class="project-client">${esc(p.clientName||'')}</div>
+      </div>
+      <span class="badge ${p.status}">${STATUS[p.status]||p.status}</span>
+    </div>
+    <div class="progress"><div style="width:${Number(p.progress||0)}%"></div></div>
+    <div class="progress-info">
+      <span>Progress</span>
+      <b>${p.progress||0}%</b>
+    </div>
+    <div class="project-meta">
+      <span>◷ ${p.deadline||'ไม่มีกำหนด'}</span>
+      <span>${p.category||'Design'}</span>
+    </div>
+  </div>`;
+}
+
+function renderProjects() {
+  let p=visibleProjects();
+  const q=(document.getElementById('projectSearch')?.value||'').toLowerCase();
+
+  p=p.filter(x=>(x.title||'').toLowerCase().includes(q)||
+    (x.clientName||'').toLowerCase().includes(q));
+
+  document.getElementById('allProjects').innerHTML=
+    p.map(projectCard).join('')||empty('ไม่พบโปรเจกต์');
+}
+
+function renderClients() {
+  if(currentRole!=='admin')return;
+
+  document.getElementById('clientTable').innerHTML=
+    DB.clients.map(c=>`
+      <tr>
+        <td><b>${esc(c.name)}</b></td>
+        <td>${esc(c.email)}</td>
+        <td>${DB.projects.filter(p=>p.clientId===c.id).length}</td>
+        <td><button class="btn light small" onclick="deleteClient('${c.id}')">Delete</button></td>
+      </tr>
+    `).join('');
+}
+
+function empty(text) {
+  return `<div class="card empty">${text}</div>`;
+}
+
+function openClientModal() {
+  document.getElementById('modal').innerHTML=`
+    <h2>New Client</h2>
+    <div class="form-group"><label>ชื่อ</label><input id="cName"></div>
+    <div class="form-group"><label>Email</label><input id="cEmail" type="email"></div>
+    <div class="form-group"><label>โทรศัพท์</label><input id="cPhone"></div>
+    <div class="modal-actions">
+      <button class="btn light" onclick="closeModal()">Cancel</button>
+      <button class="btn purple" onclick="saveClient()">Save Client</button>
+    </div>`;
+  openModal();
+}
+
+async function saveClient() {
+  const r=await api('addClient',{
+    name:val('cName'),
+    email:val('cEmail'),
+    phone:val('cPhone')
+  });
+
+  if(r.success) {
+    closeModal();
+    await loadDB();
+    toast('เพิ่มลูกค้าแล้ว');
+  }
+}
+
+async function deleteClient(id) {
+  if(!confirm('ลบลูกค้ารายนี้?'))return;
+  await api('deleteClient',{id});
+  await loadDB();
+}
+
+function openProjectModal() {
+  document.getElementById('modal').innerHTML=`
+    <h2>New Project</h2>
+
+    <div class="form-group">
+      <label>Client</label>
+      <select id="pClient">
+        ${DB.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="form-group"><label>Project Name</label><input id="pTitle"></div>
+    <div class="form-group"><label>Category</label>
+      <select id="pCategory">
+        <option>Graphic Design</option>
+        <option>Brand Identity</option>
+        <option>Social Media</option>
+        <option>Poster</option>
+        <option>Presentation</option>
+        <option>Web Design</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-group"><label>Brief</label><textarea id="pDesc"></textarea></div>
+    <div class="form-group"><label>ราคา</label><input id="pPrice" type="number"></div>
+    <div class="form-group"><label>Deadline</label><input id="pDeadline" type="date"></div>
+
+    <div class="modal-actions">
+      <button class="btn light" onclick="closeModal()">Cancel</button>
+      <button class="btn purple" onclick="saveProject()">Create Project</button>
+    </div>`;
+  openModal();
+}
+
+async function saveProject() {
+  const r=await api('addProject',{
+    clientId:val('pClient'),
+    title:val('pTitle'),
+    category:val('pCategory'),
+    description:val('pDesc'),
+    price:val('pPrice'),
+    deadline:val('pDeadline')
+  });
+
+  if(r.success) {
+    closeModal();
+    await loadDB();
+    toast('สร้างโปรเจกต์แล้ว');
+  }
+}
+
+function openProject(id) {
+  currentProject=DB.projects.find(p=>p.id===id);
+  if(!currentProject)return;
+
+  const p=currentProject;
+  const f=DB.feedback.filter(x=>x.projectId===p.id);
+  const files=DB.files.filter(x=>x.projectId===p.id);
+
+  document.getElementById('detailContent').innerHTML=`
+    <div class="detail-grid">
+      <div>
+        <div class="card">
+          <div class="eyebrow">${esc(p.category||'PROJECT')}</div>
+          <h1 style="margin:12px 0">${esc(p.title)}</h1>
+          <p style="color:var(--muted);font-size:13px">${esc(p.clientName)}</p>
+          <p>${esc(p.description||'')}</p>
+
+          <div class="progress"><div style="width:${p.progress||0}%"></div></div>
+          <div class="progress-info"><span>Progress</span><b>${p.progress||0}%</b></div>
+
+          ${currentRole==='admin'?`
+          <div class="section">
+            <div class="form-group">
+              <label>Status</label>
+              <select id="detailStatus">
+                ${Object.entries(STATUS).map(([k,v])=>
+                  `<option value="${k}" ${p.status===k?'selected':''}>${v}</option>`
+                ).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Progress (%)</label>
+              <input id="detailProgress" type="number" min="0" max="100" value="${p.progress||0}">
+            </div>
+            <div class="form-group">
+              <label>Preview URL</label>
+              <input id="previewURL" value="${esc(p.previewUrl||'')}">
+            </div>
+            <div class="form-group">
+              <label>Final URL</label>
+              <input id="finalURL" value="${esc(p.finalUrl||'')}">
+            </div>
+            <button class="btn purple" onclick="updateProject()">Save Changes</button>
+          </div>`:''}
+
+          ${p.previewUrl?`<p><a target="_blank" href="${esc(p.previewUrl)}">↗ Open Preview</a></p>`:''}
+          ${p.finalUrl?`<p><a target="_blank" href="${esc(p.finalUrl)}">↗ Download Final</a></p>`:''}
+        </div>
+
+        <div class="card section">
+          <h2>Feedback</h2>
+          <div>${f.map(x=>`
+            <div class="feedback-item">
+              <p>${esc(x.message)}</p>
+              <small>${x.createdAt}</small>
+            </div>`).join('')||'<p style="color:#aaa">ยังไม่มี Feedback</p>'}</div>
+
+          <div class="form-group" style="margin-top:20px">
+            <textarea id="feedbackInput" placeholder="เขียนความคิดเห็น..."></textarea>
+          </div>
+          <button class="btn purple" onclick="sendFeedback()">Send Feedback</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Project Info</h2>
+          <p>สถานะ: <b>${STATUS[p.status]}</b></p>
+          <p>กำหนดส่ง: ${p.deadline||'-'}</p>
+          <p>ราคา: ${p.price?Number(p.price).toLocaleString()+' บาท':'-'}</p>
+          <p>สร้างเมื่อ: ${p.createdAt||'-'}</p>
+        </div>
+
+        <div class="card section">
+          <h2>Files</h2>
+          ${files.map(x=>`<p><a href="${esc(x.url)}" target="_blank">${esc(x.name)}</a></p>`).join('')||'<p style="color:#aaa">ไม่มีไฟล์</p>'}
+
+          ${currentRole==='admin'?`
+            <div class="form-group">
+              <label>ชื่อไฟล์</label>
+              <input id="fileName">
+            </div>
+            <div class="form-group">
+              <label>URL</label>
+              <input id="fileURL">
+            </div>
+            <button class="btn light small" onclick="addFile()">+ Add File</button>
+          `:''}
+        </div>
+      </div>
+    </div>
+  `;
+
+  showPage('projectDetail');
+}
+
+async function updateProject() {
+  await api('updateProject',{
+    id:currentProject.id,
+    status:val('detailStatus'),
+    progress:val('detailProgress'),
+    previewUrl:val('previewURL'),
+    finalUrl:val('finalURL')
+  });
+
+  await loadDB();
+  openProject(currentProject.id);
+  toast('อัปเดตโปรเจกต์แล้ว');
+}
+
+async function sendFeedback() {
+  const msg=val('feedbackInput');
+  if(!msg)return;
+
+  await api('addFeedback',{
+    projectId:currentProject.id,
+    clientId:currentRole==='client'?currentUser.id:'',
+    message:msg
+  });
+
+  await loadDB();
+  openProject(currentProject.id);
+  toast('ส่ง Feedback แล้ว');
+}
+
+async function addFile() {
+  await api('addFile',{
+    projectId:currentProject.id,
+    name:val('fileName'),
+    url:val('fileURL'),
+    type:'link'
+  });
+
+  await loadDB();
+  openProject(currentProject.id);
+}
+
+function val(id) {
+  return document.getElementById(id)?.value||'';
+}
+
+function esc(s) {
+  return String(s??'').replace(/[&<>"']/g,m=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#039;'
+  }[m]));
+}
+
+function openModal() {
+  document.getElementById('modalBg').style.display='flex';
+}
+function closeModal() {
+  document.getElementById('modalBg').style.display='none';
+}
+function toast(t) {
+  const el=document.getElementById('toast');
+  el.textContent=t;
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',2500);
+}
+
+</script>
+</body>
+</html>

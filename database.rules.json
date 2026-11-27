@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "taestudio": {
+      ".read": true,
+      ".write": true
+    },
+    "donors": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}
